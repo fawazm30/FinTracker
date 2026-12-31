@@ -26,7 +26,7 @@ async function startServer() {
     const db = await mysql.createConnection({
         host: process.env.DB_HOST || 'mysql',     
         user: process.env.DB_USER || 'root',
-        password: process.env.DB_PASSWORD || 'tetra123',
+        password: process.env.DB_PASSWORD,
         database: process.env.DB_NAME || 'fintracker',
         port: 3306                                
     });
@@ -101,10 +101,6 @@ async function startServer() {
         // Check if user exists
         const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
         const user = rows[0];
-
-        // Debug: Log user and password
-        console.log("User from DB:", user);
-        console.log("Input password:", password);
 
         if (!user) {
           // User not found
